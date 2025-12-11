@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>What's For Dinner</title>
+
+    <link rel="stylesheet" href="bootstrap.min.css" />
+
+    <link rel="stylesheet" href="style.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <nav class="fixed navbar navbar-expand-lg bg-body-tertiary">
+      <div class="container-fluid">
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarText"
+          aria-controls="navbarText"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarText">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <span class="utensils text-center align-content-center">
+              <i class="fa-solid fa-utensils"></i
+            ></span>
+            <h3>
+              What's For Dinner <br />
+              Your daily meal inspiration
+            </h3>
+          </ul>
+          <span class="navbar-text">
+            <span class="hover1"><i class="fa-solid fa-bookmark"></i></span>
+            <span class="hover2"
+              ><i class="fa-solid fa-clock-rotate-left"></i
+            ></span>
+
+            <span class="hover3"><i class="fa-solid fa-gear"></i></span>
+            <img src="./img/avatar-3.jpg" alt="" class="avatar" />
+          </span>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <section id="meal">
+        <div class="container py-5">
+          <div class="row g-0 overflow-hidden">
+            <div class="col-lg-5">
+              <div class="info position-relative overflow-hidden">
+                <div
+                  class="recipe-rating position-absolute rounded-5 fs-14px fs-md-6 px-3 py-2 bg-white"
+                >
+                  <i class="fa-solid fa-star fs-14px fs-md-6"></i>
+                  <span class="fw-bold" id="current-meal-rate">4.6</span>
+                  <span id="current-reviews" class="fs-12px text-gray-500"
+                    >(278 reviews)</span
+                  >
+                </div>
+                <div
+                  class="recipe-summary position-absolute d-flex gap-4 align-items-center justify-content-evenly rounded-4 p-md-4"
+                >
+                  <div class="text-center">
+                    <i
+                      class="fa-solid fa-clock text-orange-500 fs-18px fs-md-24px"
+                    ></i>
+                    <span class="d-block text-gray-500 fs-12px fs-md-14px"
+                      >Prep Time</span
+                    >
+                    <span
+                      class="d-block fw-bold fs-14px fs-md-6"
+                      id="meal-prepration-time"
+                      >15 min</span
+                    >
+                  </div>
+                  <div class="text-center">
+                    <i
+                      class="fa-solid fa-fire-burner text-red-500 fs-18px fs-md-24px"
+                    ></i>
+                    <span class="d-block text-gray-500 fs-12px fs-md-14px"
+                      >Cook Time
+                    </span>
+                    <span
+                      class="d-block fw-bold fs-14px fs-md-6"
+                      id="meal-cooking-time"
+                      >20 min
+                    </span>
+                  </div>
+                  <div class="text-center">
+                    <i
+                      class="fa-solid fa-users text-blue-500 fs-18px fs-md-24px"
+                    ></i>
+                    <span class="d-block text-gray-500 fs-12px fs-md-14px"
+                      >Servings</span
+                    >
+                    <span
+                      class="d-block fw-bold fs-14px fs-md-6"
+                      id="meal-serving-quantity"
+                      >4 people
+                    </span>
+                  </div>
+                </div>
+                <div class="recipe-img">
+                  <img
+                    class="object-fit-cover"
+                    src="https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=800&q=80"
+                    alt="meal-1"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-7">
+              <div class="receipt bg-white">
+                <div
+                  class="d-flex flex-column gap-3 flex-md-row align-items-md-center justify-content-md-between"
+                >
+                  <div
+                    class="receipt-actions d-flex gap-2 order-md-2 align-self-end align-self-md-center"
+                  >
+                    <button
+                      class="d-flex align-items-center justify-content-center icon-48 bg-orange-100 rounded-3 border-0"
+                    >
+                      <i class="fa-solid fa-bookmark text-orange-600"></i>
+                    </button>
+                    <button
+                      class="d-flex align-items-center justify-content-center icon-48 bg-orange-100 rounded-3 border-0"
+                    >
+                      <i class="fa-solid fa-share-nodes text-orange-600"></i>
+                    </button>
+                  </div>
+                  <div class="receipt-title order-md-1">
+                    <div id="badges-list" class="badges d-flex gap-2 mb-3">
+                      <div
+                        class="badge text-green-500 bg-green-100 py-1 px-2 rounded-4 fs-12px"
+                      >
+                        Intermediate
+                      </div>
+                      <div
+                        class="badge text-blue-500 bg-blue-100 py-1 px-2 rounded-4 fs-12px"
+                      >
+                        Italian
+                      </div>
+                    </div>
+                    <h2 id="receipt-title-name" class="fs-3 fs-md-36px fw-bold">
+                      Margherita Pizza
+                    </h2>
+                    <p
+                      id="receipt-desc"
+                      class="fs-14px fs-md-18px text-gray-600"
+                    >
+                      Classic Italian pizza with fresh mozzarella and basil
+                    </p>
+                  </div>
+                </div>
+                <div
+                  id="extended-preparation"
+                  class="extended-preparation d-none bg-red-50 rounded-3 border-red-500 d-flex align-items-center gap-4 p-3 mb-3"
+                >
+                  <i
+                    class="fa-solid fa-triangle-exclamation text-red-500 fs-5"
+                  ></i>
+                  <div>
+                    <p class="m-0 fs-14px fs-md-6 lh-base fw-600 text-red-800">
+                      Extended Preparation Time
+                    </p>
+                    <p class="m-0 fs-12px fs-md-14px lh-base text-red-600">
+                      This recipe requires more than 45 minutes to prepare. Plan
+                      accordingly!
+                    </p>
+                  </div>
+                </div>
+                <div class="tab-menu">
+                  <ul
+                    class="nav nav-underline gap-0 border-1 border-bottom mb-4 p-4 w-100 justify-content-between align-items-center flex-nowrap"
+                    id="myTab"
+                    role="tablist"
+                  >
+                    <li class="nav-item" role="presentation">
+                      <button
+                        class="nav-link text-overflow-ellipsis fs-12px fs-md-6 text-gray-500 fw-600 active"
+                        id="ingredients-tab"
+                        data-bs-toggle="tab"
+                        data-bs-target="#ingredients-tab-pane"
+                        type="button"
+                        role="tab"
+                        aria-controls="ingredients-tab-pane"
+                        aria-selected="true"
+                      >
+                        <i class="fa-solid fa-list-check"></i>
+                        Ingredients
+                      </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                      <button
+                        class="nav-link text-overflow-ellipsis fs-12px fs-md-6 text-gray-500 fw-600"
+                        id="instructions-tab"
+                        data-bs-toggle="tab"
+                        data-bs-target="#instructions-tab-pane"
+                        type="button"
+                        role="tab"
+                        aria-controls="instructions-tab-pane"
+                        aria-selected="false"
+                      >
+                        <i class="fa-solid fa-book-open"></i>
+                        Instructions
+                      </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                      <button
+                        class="nav-link text-overflow-ellipsis fs-12px fs-md-6 text-gray-500 fw-600"
+                        id="nutrition-tab"
+                        data-bs-toggle="tab"
+                        data-bs-target="#nutrition-tab-pane"
+                        type="button"
+                        role="tab"
+                        aria-controls="nutrition-tab-pane"
+                        aria-selected="false"
+                      >
+                        <i class="fa-solid fa-chart-pie"></i>
+                        Nutrition
+                      </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                      <button
+                        class="nav-link text-overflow-ellipsis fs-12px fs-md-6 text-gray-500 fw-600"
+                        id="chef-tab"
+                        data-bs-toggle="tab"
+                        data-bs-target="#chef-tab-pane"
+                        type="button"
+                        role="tab"
+                        aria-controls="chef-tab-pane"
+                        aria-selected="false"
+                      >
+                        <i class="fa-solid fa-lightbulb"></i>
+                        Chef's Tips
+                      </button>
+                    </li>
+                  </ul>
+                  <div class="tab-content" id="myTabContent">
+                    <div
+                      class="tab-pane fade show active overflow-y-auto"
+                      id="ingredients-tab-pane"
+                      role="tabpanel"
+                      aria-labelledby="ingredients-tab"
+                      tabindex="0"
+                    >
+                      <div id="ingredients" class="ingredients rounded-4">
+                        <div class="ingredient-item d-flex gap-2">
+                          <div
+                            class="ingredients-item-icon rounded-circle d-flex bg-orange-500 align-items-center justify-content-center"
+                          >
+                            <span class="text-white">1</span>
+                          </div>
+                          <p class="text-gray-700">300g pizza dough</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="tab-pane fade overflow-y-auto"
+                      id="instructions-tab-pane"
+                      role="tabpanel"
+                      aria-labelledby="instructions-tab"
+                      tabindex="0"
+                    >
+                      <div
+                        id="instructions"
+                        class="instructions rounded-4"
+                      ></div>
+                    </div>
+                    <div
+                      class="tab-pane fade overflow-y-auto"
+                      id="nutrition-tab-pane"
+                      role="tabpanel"
+                      aria-labelledby="nutrition-tab"
+                      tabindex="0"
+                    >
+                      <div class="nutrition rounded-4">
+                        <div class="row gy-3 w-100">
+                          <div class="col-md-6">
+                            <div
+                              class="nutrition-item d-flex gap-2 align-items-center justify-content-between bg-gray-50 p-3 rounded-3 w-100"
+                            >
+                              <div class="d-flex gap-2 align-items-center">
+                                <div
+                                  class="nutrition-item-icon icon-40 flex-shrink-0 rounded-3 d-flex bg-orange-100 align-items-center justify-content-center"
+                                >
+                                  <i
+                                    class="fa-solid fa-fire text-orange-600"
+                                  ></i>
+                                </div>
+                                <span class="text-gray-700 fw-500 fs-12px">
+                                  Calories
+                                </span>
+                              </div>
+
+                              <span id="calories" class="text-gray-900 fw-bold">
+                                580 kcal
+                              </span>
+                            </div>
+                          </div>
+                          <div class="col-md-6">
+                            <div
+                              class="nutrition-item d-flex gap-2 align-items-center justify-content-between bg-gray-50 p-3 rounded-3"
+                            >
+                              <div class="d-flex gap-2 align-items-center">
+                                <div
+                                  class="nutrition-item-icon icon-40 flex-shrink-0 rounded-3 d-flex bg-blue-100 align-items-center justify-content-center"
+                                >
+                                  <i
+                                    class="fa-solid fa-dumbbell text-blue-600"
+                                  ></i>
+                                </div>
+                                <span class="text-gray-700 fw-500 fs-12px">
+                                  Protein
+                                </span>
+                              </div>
+
+                              <span id="protein" class="text-gray-900 fw-bold">
+                                32g
+                              </span>
+                            </div>
+                          </div>
+                          <div class="col-md-6">
+                            <div
+                              class="nutrition-item d-flex gap-2 align-items-center justify-content-between bg-gray-50 p-3 rounded-3"
+                            >
+                              <div class="d-flex gap-2 align-items-center">
+                                <div
+                                  class="nutrition-item-icon icon-40 flex-shrink-0 rounded-3 d-flex bg-yellow-100 align-items-center justify-content-center"
+                                >
+                                  <i
+                                    class="fa-solid fa-wheat-awn text-yellow-600"
+                                  ></i>
+                                </div>
+                                <span class="text-gray-700 fw-500 fs-12px">
+                                  Carbohydrates
+                                </span>
+                              </div>
+
+                              <span
+                                id="carbohydrates"
+                                class="text-gray-900 fw-bold"
+                              >
+                                62g
+                              </span>
+                            </div>
+                          </div>
+                          <div class="col-md-6">
+                            <div
+                              class="nutrition-item d-flex gap-2 align-items-center justify-content-between bg-gray-50 p-3 rounded-3"
+                            >
+                              <div class="d-flex gap-2 align-items-center">
+                                <div
+                                  class="nutrition-item-icon icon-40 flex-shrink-0 rounded-3 d-flex bg-red-100 align-items-center justify-content-center"
+                                >
+                                  <i
+                                    class="fa-solid fa-droplet text-red-600"
+                                  ></i>
+                                </div>
+                                <span class="text-gray-700 fw-500 fs-12px">
+                                  Fat
+                                </span>
+                              </div>
+
+                              <span id="fat" class="text-gray-900 fw-bold">
+                                62g
+                              </span>
+                            </div>
+                          </div>
+                          <div class="col-md-6">
+                            <div
+                              class="nutrition-item d-flex gap-2 align-items-center justify-content-between bg-gray-50 p-3 rounded-3"
+                            >
+                              <div class="d-flex gap-2 align-items-center">
+                                <div
+                                  class="nutrition-item-icon icon-40 flex-shrink-0 rounded-3 d-flex bg-green-100 align-items-center justify-content-center"
+                                >
+                                  <i
+                                    class="fa-solid fa-seedling text-green-600"
+                                  ></i>
+                                </div>
+                                <span class="text-gray-700 fw-500 fs-12px">
+                                  Fiber
+                                </span>
+                              </div>
+
+                              <span id="fiber" class="text-gray-900 fw-bold">
+                                62g
+                              </span>
+                            </div>
+                          </div>
+                          <div class="col-md-6">
+                            <div
+                              class="nutrition-item d-flex gap-2 align-items-center justify-content-between bg-gray-50 p-3 rounded-3"
+                            >
+                              <div class="d-flex gap-2 align-items-center">
+                                <div
+                                  class="nutrition-item-icon icon-40 flex-shrink-0 rounded-3 d-flex bg-pink-100 align-items-center justify-content-center"
+                                >
+                                  <i class="fa-solid fa-cube text-pink-600"></i>
+                                </div>
+                                <span class="text-gray-700 fw-500 fs-12px">
+                                  Sodium
+                                </span>
+                              </div>
+
+                              <span id="sodium" class="text-gray-900 fw-bold">
+                                1120mg
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="tab-pane fade overflow-y-auto"
+                      id="chef-tab-pane"
+                      role="tabpanel"
+                      aria-labelledby="chef-tab"
+                      tabindex="0"
+                    >
+                      <div id="chef" class="chef rounded-4"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="pt-4 mt-5 border-1 border-top">
+                  <button
+                    id="try-another-recipe"
+                    class="try-another-recipe rounded-3 text-white fs-14px fs-md-6"
+                  >
+                    <i
+                      class="fa-solid fa-rotate fs-14px fs-md-6 text-white"
+                    ></i>
+                    Try Another Recipe
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+
+    <script src="../js/bootstrap.bundle.min.js"></script>
+    <script src="./main.js"></script>
+  </body>
+</html>
